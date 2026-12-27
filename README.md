@@ -14,9 +14,7 @@ This project models offer selection as constrained combinatorial optimization.
 The fixed-value disjoint-bundle special case is **Weighted Set Packing**.
 The general implementation uses **Branch and Bound**, with constraint checks,
 indexed offer retrieval, and an admissible bound on achievable savings.
-
-The implementation is an interview-ready reference engine, not an entire
-production checkout/payment system.
+  
 
 ## Run locally
 
@@ -30,7 +28,7 @@ python benchmark.py
 
 The demo includes five examples: overlapping bundles, dependent price thresholds,
 repeated redemption protection, partial return reconciliation, and competing
-redemptions. Tests run automatically in GitHub Actions.
+redemptions. 
 
 ## Repository structure
 
@@ -41,10 +39,10 @@ offer_optimizer/
   optimizer.py    exact candidate search, constraints, bounds, quote replay
   ledger.py       thread-safe in-memory redemption/budget demonstration
   settlement.py   return recalculation and deferred reward demonstration
-demo.py           worked interview scenarios
+demo.py           run the algorithm to evaluate
 benchmark.py      illustrative indexed retrieval and search benchmark
 tests/            automated examples, independent exhaustive-search oracles
-INTERVIEW_GUIDE.md
+
 ```
 
 ## Example
@@ -202,7 +200,7 @@ but SKIP is also explored unless pruned by a proven bound.
 
 ### Why the bound is safe
 
-A candidate's maximum reward is bounded by its original affected unit
+A customer's maximum reward is bounded by its original affected unit
 balances (or original shipping charge). Current balances cannot increase.
 For percentage rewards this original balance bounds the percentage base;
 for a cheapest-item reward the whole original group is an upper bound.
@@ -246,16 +244,6 @@ allocation variables and tighter bounds rather than enumerating every group.
 Run `python benchmark.py` for an illustrative synthetic catalog of 50,002
 offer definitions. It distinguishes index-building, candidate retrieval,
 and exact solving. This benchmark is not a production SLA.
-
-### Why not CP-SAT in this repository?
-
-The earlier system-design recommendation was a general CP-SAT optimization
-engine. That remains a sensible production choice for dense, large-scale rule
-models. This submission uses a transparent exact branch-and-bound
-implementation so the interviewer can inspect the actual search logic, run it
-with only Python, and reproduce tests without proprietary services or
-third-party solver installation. It implements a defined subset of the
-production policy semantics, not OR-Tools itself.
 
 ## Redemption and return safeguards
 
